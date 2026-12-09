@@ -92,7 +92,7 @@ jobs:
           mkdir -p dist
           cargo xtask release --notes dist/RELEASE_NOTES.md
           cp ThirdPartyNotices.txt dist/
-          (cd target/release && shasum -a 256 libskills_core.rlib > ../../dist/SHA256SUMS 2>/dev/null || true)
+          (cd target/release && shasum -a 256 libskills_core.rlib > ../../dist/SHA256SUMS)
 
       - name: Tag and push
         if: steps.version.outputs.skip != 'true'
